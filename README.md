@@ -1,59 +1,48 @@
-# Store
+# PSN Store
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Uma cópia da PlayStation Store feita para praticar Angular.
 
-## Development server
+O projeto mostra uma vitrine de jogos em cards, com capa, nome, plataforma e preço. Os dados são fixos (mockados) e não há backend.
 
-To start a local development server, run:
+> Projeto de estudo, sem fins comerciais e sem ligação com a Sony ou a PlayStation.
 
-```bash
-ng serve
+## O que é praticado
+
+- Componentes standalone e composição (`Card`, `CardLabel`, `CardPricing`)
+- Comunicação entre componentes com `@Input`
+- Renderização de listas com `@for`
+- Rotas com Angular Router (`/` loja e `/sobre`)
+- CSS por componente
+
+## Estrutura
+
+```
+src/app/
+├── components/
+│   ├── card/          # card do jogo, com card-label e card-pricing
+│   └── menu-bar/      # barra de navegação
+├── data/
+│   └── games.ts       # lista mockada de jogos
+└── pages/
+    ├── home/          # vitrine com os cards
+    └── about/         # página "Sobre o projeto"
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Para adicionar ou alterar jogos, edite `src/app/data/games.ts`. As imagens ficam em `public/assets/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Como rodar
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Depois abra `http://localhost:4200/`.
+
+## Build
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+O resultado vai para `dist/store`.

@@ -1,0 +1,10 @@
+<div class="home-container">
+  @for (game of games; track game.id) {
+    <app-card
+      [gameCover]="game.cover"
+      [gameLabel]="game.label"
+      [gameType]="game.type"
+      [gamePrice]="game.price"
+    />
+  }
+</div>
